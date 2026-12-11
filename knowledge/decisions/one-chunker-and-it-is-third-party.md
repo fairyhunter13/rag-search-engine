@@ -1,10 +1,9 @@
 ---
 type: Decision
-resource: src/coderag/chunk.py, pyproject.toml
+resource: ../../src/coderag/chunk.py
 title: One chunker ships, it is third-party, and the part we wrote is the header
 description: Six splitter libraries and four boundary strategies were compared on August 2026 evidence. Semantic-text-splitter wins on zero dependencies and offsets, and the measured gain is in the scope header, not the boundary.
 tags: [chunking, dependencies, retrieval, evidence]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T09:40:00Z }
 sources:
   - id: code-chunking-864
@@ -27,6 +26,9 @@ sources:
     resource: https://arxiv.org/abs/2608.14838
     title: "arXiv:2608.14838 - per-file dedup against single-shot resolve"
     author: team:arxiv
+  - id: pyproject
+    resource: ../../pyproject.toml
+    title: "pyproject.toml"
 ---
 
 # Decision

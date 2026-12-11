@@ -1,11 +1,20 @@
 ---
 type: Decision
-resource: src/coderag/federation.py, src/coderag/projcfg.py, src/coderag/server.py, tests/test_federation.py
+resource: ../../src/coderag/federation.py
 title: Membership is a directory symlink at depth four or less, and the sweep is what makes that automatic
 description: Both halves of the membership predicate were inherited from the deleted v1 engine and argued nowhere. The depth limit is now measured to cost zero on the live tree, and a declarative member list stays refused. Re-discovery moved off the explicit index call onto an hourly sweep.
 tags: [federation, discovery, registry, watcher, scheduler]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-22T00:00:00Z }
+sources:
+  - id: projcfg
+    resource: ../../src/coderag/projcfg.py
+    title: "src/coderag/projcfg.py"
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
+  - id: test-federation
+    resource: ../../tests/test_federation.py
+    title: "tests/test_federation.py"
 ---
 
 # What a member is, and why nothing else is

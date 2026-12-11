@@ -1,11 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/server.py, tests/test_restart.py, src/coderag/systemd.py
+resource: ../../src/coderag/server.py
 title: A deliberate stop was indistinguishable from a crash, because the exit that avoids the crash was unreachable
 description: uvicorn waited on MCP's open streams, so systemd SIGKILLed at 90 s and fired OnFailure on every ordinary stop. The existing restart tests could not see it, because their stop helper kills after 30 s and reports success.
 tags: [daemon, shutdown, systemd, mcp, testing]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T09:15:00Z }
+sources:
+  - id: test-restart
+    resource: ../../tests/test_restart.py
+    title: "tests/test_restart.py"
+  - id: systemd
+    resource: ../../src/coderag/systemd.py
+    title: "src/coderag/systemd.py"
 ---
 
 # What occurred

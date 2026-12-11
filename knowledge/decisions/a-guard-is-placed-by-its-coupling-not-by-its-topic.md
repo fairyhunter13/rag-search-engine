@@ -1,11 +1,14 @@
 ---
 type: Decision
-resource: tests/test_public_hygiene.py, src/coderag/config.py
+resource: ../../tests/test_public_hygiene.py
 title: A guard is placed by its coupling, not by its topic
 description: A guard that needs this device, a private project or a local path lives in the private companion repo. Everything device-neutral stays in the public tree. The split is per assertion, so one feature's guards routinely land in both.
 tags: [hygiene, guards, testing, publishing]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-31T12:00:00Z }
+sources:
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
 ---
 
 # The rule

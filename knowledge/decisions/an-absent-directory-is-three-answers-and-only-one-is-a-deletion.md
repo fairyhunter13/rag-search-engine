@@ -1,11 +1,23 @@
 ---
 type: Decision
-resource: src/coderag/prune.py, src/coderag/entry.py, src/coderag/doctor.py, src/coderag/registry.py, src/coderag/server.py
+resource: ../../src/coderag/prune.py
 title: An absent directory is three answers, and only one is a deletion
 description: A row whose root is missing is a deletion, an unmounted volume, or unreadable -- and the reconciliation reports which. Only `deleted` is actionable, and only behind an explicit flag. The hourly sweep backfills the recorded device for a present, occupied path, and refuses an empty directory because that is the shape of a bare mount point.
 tags: [registry, pruning, mounts, fleet]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-01T00:00:00Z }
+sources:
+  - id: entry
+    resource: ../../src/coderag/entry.py
+    title: "src/coderag/entry.py"
+  - id: doctor
+    resource: ../../src/coderag/doctor.py
+    title: "src/coderag/doctor.py"
+  - id: registry
+    resource: ../../src/coderag/registry.py
+    title: "src/coderag/registry.py"
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
 ---
 
 # The case no event reaches

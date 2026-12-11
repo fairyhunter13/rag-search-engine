@@ -1,10 +1,9 @@
 ---
 type: Decision
-resource: src/coderag/chunk.py, src/coderag/config.py, src/coderag/store.py, tests/test_chunk_header_arms.py, tests/eval.py
+resource: ../../src/coderag/chunk.py
 title: The scope header is the path, and the derived line is deleted
 description: Ablated on docs and on code. Flat both times, and below no-header at all on its own. The census refuted the redundancy explanation, which makes the result harder rather than softer.
 tags: [chunking, retrieval, evidence, deletion]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T13:40:00Z }
 sources:
   - id: metadata-ablation
@@ -15,6 +14,18 @@ sources:
     resource: https://arxiv.org/abs/2605.17965
     title: "BLAgent - file path prepended to each chunk, SWE-bench-Lite Top-10"
     author: team:arxiv
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
+  - id: store
+    resource: ../../src/coderag/store.py
+    title: "src/coderag/store.py"
+  - id: test-chunk-header-arms
+    resource: ../../tests/test_chunk_header_arms.py
+    title: "tests/test_chunk_header_arms.py"
+  - id: eval
+    resource: ../../tests/eval.py
+    title: "tests/eval.py"
 ---
 
 # The 2x2, complete

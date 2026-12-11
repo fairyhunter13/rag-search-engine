@@ -1,11 +1,26 @@
 ---
 type: Decision
-resource: src/coderag/searchledger.py, src/coderag/search.py, src/coderag/tools.py, src/coderag/config.py, src/coderag/cli.py, tests/test_searchledger.py
+resource: ../../src/coderag/searchledger.py
 title: A search writes one structured row, and the fleet log level stays where it is
 description: "The pool cut starved 307 projects and finding it needed an offline replay that rebuilt the pool by hand, because `search.py` and `rank.py` hold zero log calls and the reply carries only `took_ms` and a project count. A louder journal was already refused on a measurement, so the record is a JSONL row per search rather than prose at INFO."
 tags: [observability, search, ledger, logging]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-26T00:00:00Z }
+sources:
+  - id: search
+    resource: ../../src/coderag/search.py
+    title: "src/coderag/search.py"
+  - id: tools
+    resource: ../../src/coderag/tools.py
+    title: "src/coderag/tools.py"
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
+  - id: cli
+    resource: ../../src/coderag/cli.py
+    title: "src/coderag/cli.py"
+  - id: test-searchledger
+    resource: ../../tests/test_searchledger.py
+    title: "tests/test_searchledger.py"
 ---
 
 # The refusal this decision is built around

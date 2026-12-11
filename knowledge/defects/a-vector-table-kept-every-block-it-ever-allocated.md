@@ -1,11 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/store.py, src/coderag/doctor.py, src/coderag/disk.py
+resource: ../../src/coderag/store.py
 title: A vector table kept every block it ever allocated, and the compactor could not see it
 description: "sqlite-vec holds its vectors in blocks of 1024 slots and frees a block only when every slot in it is free. A watched project rewrites a few chunks anywhere, all day, so the dead slots land scattered and every block keeps a live row. Fleet-wide: 2.97 GB allocated against 1.23 GB live, 2.4x. The busiest store is 6.3x. A KNN reads every block whole, so that is what a search pays. VACUUM gave back 59 MiB of 689 MiB and moved no block."
 tags: [vectors, storage, latency, compaction]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-03T12:00:00Z }
+sources:
+  - id: doctor
+    resource: ../../src/coderag/doctor.py
+    title: "src/coderag/doctor.py"
+  - id: disk
+    resource: ../../src/coderag/disk.py
+    title: "src/coderag/disk.py"
 ---
 
 # What happened

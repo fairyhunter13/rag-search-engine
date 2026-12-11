@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/rank.py, tests/test_search.py
+resource: ../../src/coderag/rank.py
 title: The pool cut starved the members it was built to reach
 description: "pool_cut gave the caller's own project half of 60 slots and round-robined the members through the other 30. The fix that widens a member cwd to its root's whole unit raised the member count from 135 to 337. So 307 projects never reached the reranker, and the leaf holding the answer was one of them."
 tags: [search, federation, ranking, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-25T23:55:00Z }
+sources:
+  - id: test-search
+    resource: ../../tests/test_search.py
+    title: "tests/test_search.py"
 ---
 
 # The earlier fix moved the input, not the cut

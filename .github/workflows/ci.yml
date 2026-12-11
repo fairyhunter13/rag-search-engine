@@ -45,26 +45,14 @@ jobs:
       - name: Compile check
         run: python -m compileall -q src/coderag
 
-      # Must be >= okfrules' go.mod minimum: setup-go sets GOTOOLCHAIN=local, so `go install`
-      # cannot fetch a newer toolchain and fails outright rather than adapting.
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e  # v7
-        with:
-          go-version: "1.26"
+      - name: Fetch the OKF v0.3 validator
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/dfef2d1572aba0f9a1b7d305f6cf02836b62cce1/skills/okf-generate/scripts/validate.py -o "$RUNNER_TEMP/okf-validate.py"
+          python3 -m pip install --quiet pyyaml
+          echo "OKF_VALIDATE=$RUNNER_TEMP/okf-validate.py" >> "$GITHUB_ENV"
 
-      # Pinned: `@latest` lets this gate's verdict change with no commit in this repo.
-      - name: Install okfrules
-        run: go install github.com/fairyhunter13/okf/cmd/okfrules@v0.6.1
-
-      # Here rather than in the unit job, which is the only place the checker is
-      # installed. These tests shell out to it and fail closed when it is
-      # absent -- correctly, and that is what turned the unit lane red.
-      - name: Knowledge bundle conformance
-        run: pytest tests/test_okf_bundle.py -q
-
-      # Not `continue-on-error`. The bundle is clean under -Werror today, and a
-      # gate whose failure is swallowed reports the same green as a passing one.
-      - name: Knowledge bundle warnings
-        run: okfrules check -Werror knowledge
+      - name: OKF v0.3 validation
+        run: python3 "$OKF_VALIDATE" knowledge --strict
 
   test:
     name: Unit tests (no GPU, no daemon)
@@ -91,9 +79,8 @@ jobs:
       - name: Tests
         env:
           CODERAG_NAME_BAN: none
-        # The bundle tests are the `quality` job's, where `okf` exists.
         run: >-
-          pytest -m "not gpu and not live and not restart" --ignore=tests/test_okf_bundle.py
+          pytest -m "not gpu and not live and not restart"
           -q --strict-markers --strict-config -ra
 
 # NOTE: there are no GPU or live jobs here, and that is deliberate.

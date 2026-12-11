@@ -1,11 +1,17 @@
 ---
 type: Decision
-resource: src/coderag/store.py, src/coderag/config.py, src/coderag/discover.py
+resource: ../../src/coderag/store.py
 title: The content-hash skip is declined, because a store cannot see another project's duplicate
 description: "A remediation plan asked to wire `files(sha256)` into a skip so near-identical deployed refs cost almost nothing. Each project owns its own sqlite file, so the two copies live in two stores and neither index can see the other. The saving needs a shared embedding cache the engine does not have. The dead index line is deleted, and the fleet prize is measured at 1147 MiB."
 tags: [storage, indexing, dedup, declined]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-25T00:00:00Z }
+sources:
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
+  - id: discover
+    resource: ../../src/coderag/discover.py
+    title: "src/coderag/discover.py"
 ---
 
 # The decision

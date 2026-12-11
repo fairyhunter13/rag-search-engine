@@ -1,11 +1,20 @@
 ---
 type: Decision
-resource: src/coderag/quarantine.py, src/coderag/prune.py, src/coderag/disk.py, src/coderag/doctor.py
+resource: ../../src/coderag/quarantine.py
 title: A dead row takes its store, and the delete is a move
 description: Removing a row freed no disk at all -- the store stayed until a human typed a prune. The reaper now takes the store too, behind the idle floor, and it moves it into a week-long quarantine rather than deleting it.
 tags: [registry, pruning, storage, fleet]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-31T00:00:00Z }
+sources:
+  - id: prune
+    resource: ../../src/coderag/prune.py
+    title: "src/coderag/prune.py"
+  - id: disk
+    resource: ../../src/coderag/disk.py
+    title: "src/coderag/disk.py"
+  - id: doctor
+    resource: ../../src/coderag/doctor.py
+    title: "src/coderag/doctor.py"
 ---
 
 # The asymmetry this closes

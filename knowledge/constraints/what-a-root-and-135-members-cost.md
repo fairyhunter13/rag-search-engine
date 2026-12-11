@@ -1,11 +1,14 @@
 ---
 type: Constraint
-resource: src/coderag/server.py, src/coderag/systemd.py
+resource: ../../src/coderag/server.py
 title: What a root and 135 federated members cost, and why MemoryHigh fires 404 times without hurting
 description: "Measured 2026-08-20 against the live daemon: 12 searches over a 135-member federation, p50 1.46 s, 91% of one core while working, 2.31 GiB anon. The cgroup sits at its 4 GiB MemoryHigh and has logged 404 high events. The total memory stall across the process's life is 27 ms, because the excess is page cache."
 tags: [performance, memory, federation, systemd]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T21:10:00Z }
+sources:
+  - id: systemd
+    resource: ../../src/coderag/systemd.py
+    title: "src/coderag/systemd.py"
 ---
 
 # The numbers

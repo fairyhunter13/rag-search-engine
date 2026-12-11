@@ -1,11 +1,17 @@
 ---
 type: Constraint
-resource: src/coderag/scope.py, src/coderag/peers.py, src/coderag/pinledger.py
+resource: ../../src/coderag/scope.py
 title: On 2026-07-28 the caller identifies itself per request, so nothing about it may be read from a session
 description: The handshake is gone and this daemon is stateless_http=True. So `client_params` is a fallback and not a source. clientInfo, capabilities and the protocol version all arrive in `params._meta` on every call. Three defects in a row came from reading a session that was never there, or from writing to a context the resolver boundary throws away.
 tags: [mcp, scope, observability, protocol]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T23:55:00Z }
+sources:
+  - id: peers
+    resource: ../../src/coderag/peers.py
+    title: "src/coderag/peers.py"
+  - id: pinledger
+    resource: ../../src/coderag/pinledger.py
+    title: "src/coderag/pinledger.py"
 ---
 
 # The session is not a place to read from

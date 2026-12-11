@@ -1,11 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/watch.py, src/coderag/index.py, tests/test_live_results.py
+resource: ../../src/coderag/watch.py
 title: A delete is lost while a project is still settling, and delivered in 10 s once it has
 description: The same tree, the same shape, the same fleet. A file deleted shortly after the project was registered stayed searchable past 300 s. One deleted after a 90 s quiet period left the store in 10 s. The settling window was the probe's own doing -- the `index` tool re-armed every inotify watch on every call, and the test polled it.
 tags: [watcher, inotify, federation, indexer, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T16:40:00Z }
+sources:
+  - id: index
+    resource: ../../src/coderag/index.py
+    title: "src/coderag/index.py"
+  - id: test-live-results
+    resource: ../../tests/test_live_results.py
+    title: "tests/test_live_results.py"
 ---
 
 # What reproduces, and what does not

@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 # Pre-push gate. Two blocks: public hygiene, then the knowledge/ bundle.
 #
-# CI runs tests/test_okf_bundle.py, but only on push to the remote -- by which point the
-# change is already published. This is the same check at the moment it is made.
 #
 # Skip with:  git push --no-verify
 #
@@ -30,16 +28,15 @@ if ! "$PY" -m pytest -q "$REPO_ROOT/tests/test_public_hygiene.py" >/tmp/coderag-
 fi
 rm -f /tmp/coderag-hygiene.$$
 
-if [[ -d "$REPO_ROOT/knowledge" ]]; then
-  if ! command -v okfrules >/dev/null 2>&1; then
-    echo "[pre-push] ✗ okfrules not installed — knowledge/ cannot be checked, and this hook is its only local gate"
-    echo "[pre-push]   go install github.com/fairyhunter13/okf/cmd/okfrules@v0.6.1"
+OKF_VALIDATE="${OKF_VALIDATE:-$HOME/git/github.com/open-knowledge-format/open-knowledge-format/skills/okf-generate/scripts/validate.py}"
+if [ -d "$REPO_ROOT/knowledge" ]; then
+  if [ ! -f "$OKF_VALIDATE" ]; then
+    echo "[pre-push] ✗ OKF validator missing at $OKF_VALIDATE — knowledge/ cannot be checked"
+    echo "[pre-push]   git clone https://github.com/open-knowledge-format/open-knowledge-format ~/git/github.com/open-knowledge-format/open-knowledge-format"
     exit 1
   fi
-  # -Werror, matching the CI step: a broken link is a *warning*, which plain check prints and
-  # then exits 0 on.
-  if ! okfrules check -Werror "$REPO_ROOT/knowledge"; then
-    echo "[pre-push] ✗ knowledge/ is not a conformant OKF bundle — push blocked"
+  if ! python3 "$OKF_VALIDATE" "$REPO_ROOT/knowledge" --strict; then
+    echo "[pre-push] ✗ knowledge/ fails OKF v0.3 validation — push blocked"
     exit 1
   fi
 fi

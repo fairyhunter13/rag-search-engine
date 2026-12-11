@@ -1,11 +1,14 @@
 ---
 type: Runbook
-resource: src/coderag/registry.py, src/coderag/config.py
+resource: ../../src/coderag/registry.py
 title: Restoring the registry, the one file that cannot be re-derived
 description: projects.json holds which projects are indexed, which roots claim them and which are enabled. The indexes can be rebuilt from disk and it cannot, so it is backed up on every write.
 tags: [registry, recovery, operations]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T10:30:00Z }
+sources:
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
 ---
 
 # Why this file gets its own runbook

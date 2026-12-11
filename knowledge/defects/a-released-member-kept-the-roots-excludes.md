@@ -1,11 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/federation.py, src/coderag/tools.py, tests/test_server_tools.py
+resource: ../../src/coderag/federation.py
 title: A released member kept the excludes of the root that released it
 description: Joining a root narrows a member and submits it for re-index. Leaving one widens it and submitted nothing. Unregister reported only the rows it deleted, so the one member that survives the release was the one it never named.
 tags: [federation, registry, excludes, index]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T02:00:00Z }
+sources:
+  - id: tools
+    resource: ../../src/coderag/tools.py
+    title: "src/coderag/tools.py"
+  - id: test-server-tools
+    resource: ../../tests/test_server_tools.py
+    title: "tests/test_server_tools.py"
 ---
 
 # What occurred

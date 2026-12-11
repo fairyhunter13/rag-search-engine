@@ -1,11 +1,23 @@
 ---
 type: Defect
-resource: src/coderag/watch.py, src/coderag/health.py, src/coderag/server.py, tests/test_watch.py, tests/test_health.py
+resource: ../../src/coderag/watch.py
 title: The watcher went blind in two ways, and reported neither
 description: "A project dropped for a broken config never re-armed, because the repair moves no registry row and the row was the whole comparison. And an `OSError` out of inotify killed the thread, where nothing wraps it. Both read as healthy at every layer that was asked."
 tags: [watcher, inotify, observability, health]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-25T15:30:00Z }
+sources:
+  - id: health
+    resource: ../../src/coderag/health.py
+    title: "src/coderag/health.py"
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
+  - id: test-watch
+    resource: ../../tests/test_watch.py
+    title: "tests/test_watch.py"
+  - id: test-health
+    resource: ../../tests/test_health.py
+    title: "tests/test_health.py"
 ---
 
 # The repair was invisible to the thing that watches for repairs

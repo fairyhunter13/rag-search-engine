@@ -1,11 +1,14 @@
 ---
 type: Constraint
-resource: src/coderag/tools.py, tests/test_live_agent.py
+resource: ../../src/coderag/tools.py
 title: No amount of served prose makes a client prefer this server over its own grep
 description: Three escalations of the MCP instructions and the tool description all lost to grep on a literal-string question in a navigable repo. So the agent layer asks the one question the client's own tools cannot answer, and asserts on the transcript.
 tags: [mcp, agent, instructions, negative-result]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T02:00:00Z }
+sources:
+  - id: test-live-agent
+    resource: ../../tests/test_live_agent.py
+    title: "tests/test_live_agent.py"
 ---
 
 # The measurement

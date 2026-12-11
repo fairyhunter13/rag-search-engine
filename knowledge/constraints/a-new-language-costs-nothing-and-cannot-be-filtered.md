@@ -1,11 +1,17 @@
 ---
 type: Constraint
-resource: src/coderag/discover.py, src/coderag/filters.py, src/coderag/search.py
+resource: ../../src/coderag/discover.py
 title: A new language is indexed with no change, and the price is that it cannot be named in a filter
 description: Discovery is a denylist, so a .zig file is chunked, embedded and searchable the day the language exists. It carries lang="" and is reachable only by leaving the lang filter unset. That used to return an empty result instead of saying so.
 tags: [discovery, search, filters, extensibility]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T23:30:00Z }
+sources:
+  - id: filters
+    resource: ../../src/coderag/filters.py
+    title: "src/coderag/filters.py"
+  - id: search
+    resource: ../../src/coderag/search.py
+    title: "src/coderag/search.py"
 ---
 
 # The denylist is the feature

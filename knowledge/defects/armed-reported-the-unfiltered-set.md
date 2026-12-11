@@ -1,11 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/watch.py, tests/test_watch.py, tests/test_live_federation.py
+resource: ../../src/coderag/watch.py
 title: watch.armed() answered for projects the watcher had just refused to watch
 description: "`_armed` was assigned the unfiltered intent list. So a project dropped four lines earlier for an unparseable config still reported `watching: True` through `tools._status`. The live federation test waits on exactly that flag, so its green never proved an inotify watch existed."
 tags: [watcher, tests, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T23:40:00Z }
+sources:
+  - id: test-watch
+    resource: ../../tests/test_watch.py
+    title: "tests/test_watch.py"
+  - id: test-live-federation
+    resource: ../../tests/test_live_federation.py
+    title: "tests/test_live_federation.py"
 ---
 
 # Two lists, and the wrong one was published

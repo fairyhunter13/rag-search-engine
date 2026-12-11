@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/discover.py, tests/test_discover.py
+resource: ../../src/coderag/discover.py
 title: The watcher lane skipped the size cap, and one file starved the daemon
 description: "`index.py` reads the watcher's changed paths with `discover.read()`, and only the walk checked `MAX_FILE_BYTES`. A build grew a 7.8 MB one-line `search.json`, the chunker's Python size callback held the GIL, and no request was answered for 15 minutes."
 tags: [discovery, watcher, availability, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-25T18:40:00+07:00 }
+sources:
+  - id: test-discover
+    resource: ../../tests/test_discover.py
+    title: "tests/test_discover.py"
 ---
 
 # The symptom

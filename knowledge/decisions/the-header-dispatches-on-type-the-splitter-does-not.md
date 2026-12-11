@@ -1,6 +1,6 @@
 ---
 type: Decision
-resource: src/coderag/chunk.py, src/coderag/filters.py
+resource: ../../src/coderag/chunk.py
 title: Per-type knowledge enters through the header, not through a second splitter
 description: A quarter of the corpus is prose and structured data that the code-only evidence never covered. The fix is four arms inside scope_header, because that is reversible and a second chunker costs a full re-index to compare.
 tags: [chunking, retrieval, evidence, prose]
@@ -11,6 +11,9 @@ sources:
     resource: https://arxiv.org/abs/2605.00318
     title: "arXiv:2605.00318 - structure-aware handling of structured data, Tables III and IV"
     author: team:arxiv
+  - id: filters
+    resource: ../../src/coderag/filters.py
+    title: "src/coderag/filters.py"
 ---
 
 # The gap

@@ -1,11 +1,17 @@
 ---
 type: Constraint
-resource: src/coderag/registry.py, src/coderag/index.py, src/coderag/federation.py
+resource: ../../src/coderag/registry.py
 title: Joining a root is a configuration change to an existing project, and it has to reach the index
 description: One registry row per resolved path records why it is there. A root that claims a project widens or narrows its effective excludes. The config signature turns the next pass into a reconcile rather than a no-op.
 tags: [federation, registry, reconcile, lifecycle]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T10:05:00Z }
+sources:
+  - id: index
+    resource: ../../src/coderag/index.py
+    title: "src/coderag/index.py"
+  - id: federation
+    resource: ../../src/coderag/federation.py
+    title: "src/coderag/federation.py"
 ---
 
 # Constraint

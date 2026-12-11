@@ -1,11 +1,20 @@
 ---
 type: Defect
-resource: src/coderag/registry.py, src/coderag/entry.py, src/coderag/server.py, tests/test_registry.py
+resource: ../../src/coderag/registry.py
 title: A failure that resolved itself left no trace, and liveness called that healthy
 description: "`last_error` was one overwritten string cleared by the next success, and the reconcile sweep supplies a success every hour. So a project failing every sweep for a week read clean at every moment anyone looked. Meanwhile `coderag-alert@.service` checked only `is-active`."
 tags: [registry, observability, alerting, systemd, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-22T20:30:00Z }
+sources:
+  - id: entry
+    resource: ../../src/coderag/entry.py
+    title: "src/coderag/entry.py"
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
+  - id: test-registry
+    resource: ../../tests/test_registry.py
+    title: "tests/test_registry.py"
 ---
 
 # The clock that erased the evidence was the one meant to fix things

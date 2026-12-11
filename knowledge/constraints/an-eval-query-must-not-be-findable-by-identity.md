@@ -1,11 +1,14 @@
 ---
 type: Constraint
-resource: tests/eval.py, tests/test_eval_harness.py
+resource: ../../tests/eval.py
 title: An eval query is removed from the corpus it is hunting, and the corpus contains what the arm changes
 description: Leaving the lead block in the indexed copy makes every arm score near 1.000 on string identity. An arm whose file type is absent from the query set cannot be read at all. Those are the two ways this harness lies quietly.
 tags: [evaluation, retrieval, methodology]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T22:05:00Z }
+sources:
+  - id: test-eval-harness
+    resource: ../../tests/test_eval_harness.py
+    title: "tests/test_eval_harness.py"
 ---
 
 # Two ways the harness reports a number that means nothing

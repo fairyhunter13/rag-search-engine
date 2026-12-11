@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/discover.py, tests/test_discover.py
+resource: ../../src/coderag/discover.py
 title: A populated submodule was invisible to discovery, so a third of the Gen-3 PHP corpus was never indexed
 description: "`git ls-files` lists a gitlink as one entry and never descends, so every file inside a checked-out submodule was absent from the index. 22 worktrees in the estate this instance indexes hold one, and 2,584 PHP files sat behind them. `--recurse-submodules` is not the fix, because git refuses it beside `--others`."
 tags: [discovery, submodule, git, corpus, coverage, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-30T00:00:00Z }
+sources:
+  - id: test-discover
+    resource: ../../tests/test_discover.py
+    title: "tests/test_discover.py"
 ---
 
 # What happened

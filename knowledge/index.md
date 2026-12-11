@@ -1,5 +1,8 @@
 ---
-okf_version: "0.2"
+okf_version: "0.3"
+title: rag-search-engine knowledge
+description: Decisions, constraints and runbooks that explain why rag-search-engine is built the way it is.
+license: MIT
 ---
 
 # Subdirectories

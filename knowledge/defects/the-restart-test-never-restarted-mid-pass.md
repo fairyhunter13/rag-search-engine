@@ -1,10 +1,9 @@
 ---
 type: Defect
-resource: tests/test_restart.py
+resource: ../../tests/test_restart.py
 title: The mid-index restart test never restarted mid-pass, and failed at random on a stale progress file
 description: "The pass committed all 240 files during uvicorn's graceful stop, so the resume path was never exercised. When the second daemon had nothing to do it wrote no progress.json, and the test read the first pass's files_total=240."
 tags: [testing, restart, shutdown, progress, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-25T21:30:00+07:00 }
 ---
 

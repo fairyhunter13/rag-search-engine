@@ -57,7 +57,7 @@
   bound below its ceiling on a 16 GB card, so the live batch was always 128. Swept over 128/64/32/16:
   128 and 64 both hold 4,440 MiB, 32 holds 2,392 and 16 holds 2,398. The floor is the weights, so the
   −50% gate was unreachable by construction and is recorded as failed rather than moved.
-* [The search unit is the caller's own workspace plus what it federates, and that is containment rather than authorization](the-search-unit-is-the-callers-own-workspace.md) - The root was a string the model wrote, so any of ~159 registered projects was reachable from any session by naming it. The boundary now comes from the client's own roots, through a parameter the model cannot see — and the honest claim for it is narrow.
+* [The pin bounds what a session enrolls, and the registry bounds what it reads](the-search-unit-is-the-callers-own-workspace.md) - The root was a string the model wrote, so any of ~159 registered projects was reachable from any session by naming it. The boundary comes from the client's own roots, through a parameter the model cannot see. The sixth amendment keeps that on `index` and hands the read path to the registry row.
 * [This host cannot produce an admissible latency number while it
   throttles](this-host-cannot-produce-an-admissible-latency-number.md) - The laptop's GPU runs at
   a sixth of rated clock. So every timing figure measured here measures the host rather than the
@@ -73,4 +73,4 @@
   searches over a 135-member federation, p50 1.46 s, 91% of one core while working, 2.31 GiB anon.
   The cgroup sits at its 4 GiB MemoryHigh and has logged 404 high events. The total memory stall
   across the process's life is 27 ms, because the excess is page cache.
-* [The tracked tree is clean because the history was rewritten twice](the-public-history-was-rewritten-twice.md) - Two `filter-repo` rewrites made this public history publishable, on 2026-06-19 and 2026-08-28. `--replace-text` left every banned term in the commit messages. The tree looks clean because it was made clean, and none of that is derivable from the repo.
+* [The tracked tree is clean because the history was rewritten twice, and the commit identity is pinned to that fact](the-public-history-was-rewritten-twice.md) - Two `filter-repo` rewrites made this public history publishable, on 2026-06-19 and 2026-08-28. `--replace-text` left every banned term in the commit messages. The tree looks clean because it was made clean, and none of that is derivable from the repo.

@@ -1,13 +1,23 @@
 ---
 type: Defect
-resource: src/coderag/registry.py, src/coderag/cli.py, src/coderag/prune.py, src/coderag/server.py, src/coderag/doctor.py
+resource: ../../src/coderag/registry.py
 title: A dead row paged hourly, and no command could remove it
 description: Twenty rows pointing at deleted temp directories re-failed on every sweep, so the two-sample rule pages forever. `doctor` named them, `--prune` reached only stores, and the recorded fix was editing projects.json by hand. `HEALTH_FAILING_CAP` is 20, so the alert was saturated with junk and could not have shown a real failure.
 tags: [registry, alerting, pruning]
-status: stable
-reopened: 2026-09-04
-resolved: 2026-09-04
 generated: { by: claude/opus-5, at: 2026-08-24T00:00:00Z }
+sources:
+  - id: cli
+    resource: ../../src/coderag/cli.py
+    title: "src/coderag/cli.py"
+  - id: prune
+    resource: ../../src/coderag/prune.py
+    title: "src/coderag/prune.py"
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
+  - id: doctor
+    resource: ../../src/coderag/doctor.py
+    title: "src/coderag/doctor.py"
 ---
 
 # The loop that could not be exited

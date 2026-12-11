@@ -1,11 +1,20 @@
 ---
 type: Defect
-resource: src/coderag/watchdog.py, src/coderag/server.py, src/coderag/systemd.py, tests/test_server_tools.py
+resource: ../../src/coderag/watchdog.py
 title: The watchdog ping rode the job loop, so slow and dead were the same observation
 description: "`_tick` sent `WATCHDOG=1` as its first statement and then ran every job, and `WatchdogSec` was three of those ticks. A job slower than the remaining budget therefore reads as a dead process. systemd killed a working daemon at exactly 180 s, five times, and each restart re-entered the load that caused it."
 tags: [scheduler, systemd, liveness, availability, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-27T00:00:00Z }
+sources:
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
+  - id: systemd
+    resource: ../../src/coderag/systemd.py
+    title: "src/coderag/systemd.py"
+  - id: test-server-tools
+    resource: ../../tests/test_server_tools.py
+    title: "tests/test_server_tools.py"
 ---
 
 # One thread carried both the work and the proof of life

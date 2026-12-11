@@ -1,10 +1,9 @@
 ---
 type: Runbook
-resource: knowledge/constraints/this-host-cannot-produce-an-admissible-latency-number.md
+resource: /constraints/this-host-cannot-produce-an-admissible-latency-number.md
 title: Restoring Dynamic Boost, and the two files the driver package does not install
 description: nvidia-powerd ships as a bare binary on noble with neither its systemd unit nor its D-Bus policy in a place either daemon looks. Assembling both raises the enforced limit from 80 W to 130 W, which is worth about +10 W of real draw and not a TGP unlock.
 tags: [gpu, power, thermal, measurement, ubuntu]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T14:45:00Z }
 sources:
   - id: lp-2111825

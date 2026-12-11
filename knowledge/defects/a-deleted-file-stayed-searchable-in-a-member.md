@@ -1,11 +1,20 @@
 ---
 type: Defect
-resource: src/coderag/watch.py, src/coderag/server.py, src/coderag/config.py, tests/test_watch.py
+resource: ../../src/coderag/watch.py
 title: A deleted file stayed searchable in a federated member, from two independent causes
 description: inotify keys a directory by inode and reports the last-registered path, so a member's writes were billed to its root. And the 60 s tick re-armed the whole watch set unconditionally, which is a 5.4 s blind window with no replay.
 tags: [watcher, inotify, federation, symlink]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T02:00:00Z }
+sources:
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
+  - id: test-watch
+    resource: ../../tests/test_watch.py
+    title: "tests/test_watch.py"
 ---
 
 # What occurred

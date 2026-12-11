@@ -1,11 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/cli.py, src/coderag/registry.py, src/coderag/config.py
+resource: ../../src/coderag/cli.py
 title: doctor --prune globbed fresh directories against a stale row snapshot
 description: "`registry.load()` releases its lock before returning, so the claimed set was a snapshot and the glob after it was live. A project claimed in between read as unclaimed, and its store was deleted under the daemon's open handle. On Linux the daemon keeps committing into the unlinked inode and reports nothing."
 tags: [registry, cli, concurrency, data-loss, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T23:40:00Z }
+sources:
+  - id: registry
+    resource: ../../src/coderag/registry.py
+    title: "src/coderag/registry.py"
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
 ---
 
 # The order was wrong, not the idea

@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: pyproject.toml, src/coderag/gpu.py
+resource: ../../pyproject.toml
 title: A floating range on onnxruntime-gpu changed the CUDA major version
 description: A resolver bump from onnxruntime-gpu 1.26 to 1.29 changed the linked CUDA major from 12 to 13 against a cu12 wheel set. Every GPU test failed on a missing libcublasLt.so.13 and the session fell back to CPU.
 tags: [gpu, cuda, dependencies, pinning]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T10:15:00Z }
+sources:
+  - id: gpu
+    resource: ../../src/coderag/gpu.py
+    title: "src/coderag/gpu.py"
 ---
 
 # What occurred

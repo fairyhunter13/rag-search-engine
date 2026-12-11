@@ -1,11 +1,14 @@
 ---
 type: Constraint
-resource: src/coderag/watch.py, src/coderag/tools.py
+resource: ../../src/coderag/watch.py
 title: "`watching` answers for one project, and arming lands seconds after registration"
 description: The `index` reply's `watching` field used to be thread liveness. That is true the moment the watcher starts, and says nothing about whether this project's inotify watches exist. It is `watch.armed(project)` now, which is membership in the armed set. The rebuild lands up to WATCH_POLL_MS plus ~5 s after registration, and a write inside that window is gone for good.
 tags: [watcher, inotify, tools]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T18:10:00Z }
+sources:
+  - id: tools
+    resource: ../../src/coderag/tools.py
+    title: "src/coderag/tools.py"
 ---
 
 Registration sets a flag. The watcher thread rebuilds its set on its own poll. Between the two,

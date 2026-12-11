@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/discover.py, tests/test_discover.py
+resource: ../../src/coderag/discover.py
 title: A committed file symlink was read through, in the lane that runs by default
 description: "`git ls-files` lists a file symlink as an ordinary path, and `is_file()` follows it. So a repo containing `notes.md -> ~/private/notes.md` indexed that content and attributed it to the containing project. The walk lane refuses it, the git lane accepts it, and the git lane is the default."
 tags: [discovery, scope, content-escape, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T23:40:00Z }
+sources:
+  - id: test-discover
+    resource: ../../tests/test_discover.py
+    title: "tests/test_discover.py"
 ---
 
 # The two lanes disagreed, and only one of them was tested

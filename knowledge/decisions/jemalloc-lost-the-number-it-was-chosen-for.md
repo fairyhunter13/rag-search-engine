@@ -1,16 +1,17 @@
 ---
 type: Decision
-resource: tests/cpu.py, src/coderag/embed.py
+resource: ../../tests/cpu.py
 title: jemalloc is refused, because three arms lost and the last one was worse than glibc
 description: "Swapped in by LD_PRELOAD against a gate of -25% RssAnon written before any run. The subprocess arm returned -5.3%. The live daemon returned -12% at 40 minutes and +3.7% at 55, rising monotonically 2,053 -> 2,278 -> 2,682 MB against a 2,586 MB glibc baseline, so the arm ended worse than what it replaces. The mechanism is workload shape: the published wins come from high-churn small-object services, and this daemon pins two ONNX models. Two traps recorded with it -- malloc_trim under jemalloc does nothing, which would have silently broken release_models, and jemalloc is maintained again as of March 2026 so nobody should re-open this on that argument."
 tags: [memory, allocator, measurement, kill-criterion]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-04T14:00:00Z }
 sources:
   - id: cpu-harness
-    resource: tests/cpu.py
+    resource: ../../tests/cpu.py
+    title: "tests/cpu.py"
   - id: release-models
-    resource: src/coderag/embed.py
+    resource: ../../src/coderag/embed.py
+    title: "src/coderag/embed.py"
 ---
 
 # Decision

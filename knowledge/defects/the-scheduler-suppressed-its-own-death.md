@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/server.py, tests/test_server_tools.py
+resource: ../../src/coderag/server.py
 title: The scheduler suppressed its own death, and it is the one failure no registry row can carry
 description: "`contextlib.suppress(Exception)` around the hourly sweep and the per-tick watcher rearm dropped the exception with no log line. The sweep is what would have written the registry row. So a freshness mechanism that raised every hour left `/healthz` green and every project reading clean."
 tags: [observability, scheduler, alerting, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-23T01:40:00Z }
+sources:
+  - id: test-server-tools
+    resource: ../../tests/test_server_tools.py
+    title: "tests/test_server_tools.py"
 ---
 
 # The one error with nowhere to be recorded

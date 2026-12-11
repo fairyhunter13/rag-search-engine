@@ -105,9 +105,7 @@ It exits non-zero if anything was kept, and never touches a disabled row's store
 ## Development
 
 ```bash
-uv run pytest -m "not gpu and not live and not restart" \
-  --ignore=tests/test_okf_bundle.py     # no model is loaded
-uv run pytest tests/test_okf_bundle.py  # needs the Go okf validator on PATH
+uv run pytest -m "not gpu and not live and not restart"   # no model is loaded
 uv run pytest -m gpu          # the real models, one run at a time on a machine
 uv run pytest -m live         # needs a daemon already running; never starts one
 uv run pytest -m restart      # starts and kills daemons of its own, on a private state dir

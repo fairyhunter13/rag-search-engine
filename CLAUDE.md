@@ -23,13 +23,11 @@ in git history at `365a235^` and are not a description of anything that exists.
 
 ## Knowledge bundle
 
-`knowledge/` is an OKF v0.2 bundle. Read the concepts that touch the task before starting. Write
-them back in the same commit as the code. The `okf-knowledge-bundle` skill owns how.
+`knowledge/` is an OKF v0.3 bundle. Read it with the `okf-consume` skill and write it with `okf-generate`. `.githooks/pre-push` gates it with upstream `validate.py --strict`.
 
 It is small on purpose. A concept that restates a module docstring is not written, and
 `knowledge/log.md` records which ones were refused for that reason. Gate: `.githooks/pre-push`,
-which refuses the push. `uv run pytest tests/test_okf_bundle.py` fails rather than skips without
-`okf` and runs in CI, but only once the change is already pushed.
+which refuses the push. CI runs the same validator, but only once the change is already pushed.
 
 ## Two rules that outlive the rebuild
 

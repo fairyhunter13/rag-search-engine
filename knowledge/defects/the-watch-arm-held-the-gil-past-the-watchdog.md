@@ -1,11 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/watch.py, src/coderag/watchchild.py, tests/test_watch.py
+resource: ../../src/coderag/watch.py
 title: Arming the watch held the GIL past the watchdog, and systemd killed the daemon 7 times
 description: "watchfiles' `RustNotify` holds the GIL while its inotify thread walks every directory under every root. 110,827 directories held it for 7.7 s at load 12, and past 90 s at load 27-40, so no watchdog ping went out and each restart walked again. The watch now arms in a child process."
 tags: [watcher, availability, watchdog, gil, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-25T20:05:00+07:00 }
+sources:
+  - id: watchchild
+    resource: ../../src/coderag/watchchild.py
+    title: "src/coderag/watchchild.py"
+  - id: test-watch
+    resource: ../../tests/test_watch.py
+    title: "tests/test_watch.py"
 ---
 
 # The symptom

@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/tools.py, tests/test_server_tools.py
+resource: ../../src/coderag/tools.py
 title: The index reply graded a project by one row of 143
 description: "Every action takes the unit to be the root together with its members. The status the same tool returns did not: `indexed` was the root's own row, 33,053 chunks of the 185,453 the project answers from."
 tags: [federation, tools, registry, status]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-25T04:40:00Z }
+sources:
+  - id: test-server-tools
+    resource: ../../tests/test_server_tools.py
+    title: "tests/test_server_tools.py"
 ---
 
 # The actions were collective and the answer was not

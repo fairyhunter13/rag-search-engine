@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/index.py, src/coderag/store.py
+resource: ../../src/coderag/index.py
 title: A derived column was stored and never re-derived, so widening LANGS reclassified nothing
 description: "`files.lang` comes from the path alone, but it is written once at read time and the content-hash diff never rewrites an unchanged file. Growing LANGS from 40 to 166 extensions reached zero of the 2,058 `.groovy` files already indexed. The no-language bucket only fell because `.svg` was deleted from the index, which made the total look like progress."
 tags: [indexing, staleness, verification]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-21T00:00:00Z }
+sources:
+  - id: store
+    resource: ../../src/coderag/store.py
+    title: "src/coderag/store.py"
 ---
 
 # The bug

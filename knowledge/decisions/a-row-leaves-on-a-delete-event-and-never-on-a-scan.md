@@ -1,11 +1,23 @@
 ---
 type: Decision
-resource: src/coderag/prune.py, src/coderag/watch.py, src/coderag/registry.py, src/coderag/federation.py, tests/test_prune.py
+resource: ../../src/coderag/prune.py
 title: A row leaves on a delete event and never on a scan
 description: The registry refused to prune a missing path, because an unmount and a deletion look the same to a scan. They do not look the same to a delete event, so removal became automatic on the event, behind a parent test and a grace period.
 tags: [registry, watcher, fleet, federation, pruning]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-30T00:00:00Z }
+sources:
+  - id: watch
+    resource: ../../src/coderag/watch.py
+    title: "src/coderag/watch.py"
+  - id: registry
+    resource: ../../src/coderag/registry.py
+    title: "src/coderag/registry.py"
+  - id: federation
+    resource: ../../src/coderag/federation.py
+    title: "src/coderag/federation.py"
+  - id: test-prune
+    resource: ../../tests/test_prune.py
+    title: "tests/test_prune.py"
 ---
 
 # The rule this replaces, and what it was right about

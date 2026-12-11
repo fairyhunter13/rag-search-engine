@@ -1,13 +1,19 @@
 ---
 type: Decision
-resource: tests/test_public_hygiene.py, CLAUDE.md, pyproject.toml
+resource: ../../tests/test_public_hygiene.py
 title: The module ceiling is counted in statements, not lines
 description: A 300-line physical ceiling and `ruff format` are the same authority claimed twice, and CI stayed red because the formatter rewrote `tools.py` from 283 lines to 324 without adding a statement. The ceiling now counts executable lines, which the formatter cannot move.
 tags: [hygiene, formatting, ci, ceiling]
-status: stable
 generated:
   by: claude/opus-5
   at: 2026-09-01T00:00:00Z
+sources:
+  - id: claude
+    resource: ../../CLAUDE.md
+    title: "CLAUDE.md"
+  - id: pyproject
+    resource: ../../pyproject.toml
+    title: "pyproject.toml"
 ---
 
 # The conflict

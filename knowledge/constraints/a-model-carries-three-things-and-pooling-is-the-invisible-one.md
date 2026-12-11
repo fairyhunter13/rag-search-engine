@@ -1,11 +1,17 @@
 ---
 type: Constraint
-resource: src/coderag/embed.py, src/coderag/config.py, tests/test_pooling.py
+resource: ../../src/coderag/embed.py
 title: A model carries three things, and pooling is the one that fails invisibly
 description: Prefixes, context limit and pooling all travel with an embedding model. Only pooling produces a plausible unit vector when it is wrong. So a mispooled arm reads as the model losing rather than as a bug.
 tags: [embedding, evaluation, models, bake-off]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T14:10:00Z }
+sources:
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
+  - id: test-pooling
+    resource: ../../tests/test_pooling.py
+    title: "tests/test_pooling.py"
 ---
 
 # Constraint

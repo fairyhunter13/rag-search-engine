@@ -1,11 +1,26 @@
 ---
 type: Decision
-resource: src/coderag/config.py, src/coderag/embed.py, tests/eval.py, tests/significance.py, tests/test_embed_gpu.py, tests/test_pooling.py
+resource: ../../src/coderag/config.py
 title: The embedder is settled by a tie-break, because the two finalists are not distinguishable
 description: "Ten arms over 300 paired queries. bge-base and gte-modernbert differ by 0.023 recall@10 with p=0.39. So the pre-committed order decides it: fp16 ONNX, then window, then incumbency. The header arm is the one result that is not a tie."
 tags: [embedding, bake-off, statistics, chunking]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T04:00:00Z }
+sources:
+  - id: embed
+    resource: ../../src/coderag/embed.py
+    title: "src/coderag/embed.py"
+  - id: eval
+    resource: ../../tests/eval.py
+    title: "tests/eval.py"
+  - id: significance
+    resource: ../../tests/significance.py
+    title: "tests/significance.py"
+  - id: test-embed-gpu
+    resource: ../../tests/test_embed_gpu.py
+    title: "tests/test_embed_gpu.py"
+  - id: test-pooling
+    resource: ../../tests/test_pooling.py
+    title: "tests/test_pooling.py"
 ---
 
 # The table

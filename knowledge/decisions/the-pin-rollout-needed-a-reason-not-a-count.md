@@ -1,11 +1,17 @@
 ---
 type: Decision
-resource: src/coderag/scope.py, tests/test_scope.py, src/coderag/systemd.py
+resource: ../../src/coderag/scope.py
 title: The pin rollout needed a reason, not a count, and the flag stays 0 until journald carries one
 description: "`workspace pin: 0 root(s)` 4498 times against 23 real pins looked like a guard that never fires. The count cannot say which of `_ask`'s two branches returned empty, so it could not distinguish 'one client setting away' from 'unreachable'. `_ask` now logs the branch — and a live call from Claude Code today produced a real pin and a correct refusal."
 tags: [scope, security, rollout, observability]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T21:40:00Z }
+sources:
+  - id: test-scope
+    resource: ../../tests/test_scope.py
+    title: "tests/test_scope.py"
+  - id: systemd
+    resource: ../../src/coderag/systemd.py
+    title: "src/coderag/systemd.py"
 ---
 
 # What the count could not say

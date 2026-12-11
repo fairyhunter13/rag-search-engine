@@ -1,11 +1,14 @@
 ---
 type: Decision
-resource: src/coderag/store.py, src/coderag/search.py
+resource: ../../src/coderag/store.py
 title: sqlite-vec, with the measurement that reverses it stated up front
 description: Brute-force vector scan in SQLite is chosen over an ANN index, because search is scoped to one project plus its members (~4k chunks). The kill criterion is a scoped p95 above ~200 ms.
 tags: [storage, vectors, latency, kill-criterion]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T09:55:00Z }
+sources:
+  - id: search
+    resource: ../../src/coderag/search.py
+    title: "src/coderag/search.py"
 ---
 
 # Decision

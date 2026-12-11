@@ -1,16 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/server.py, tests/test_server_tools.py
+resource: ../../src/coderag/server.py
 title: The shutdown deadline killed the pytest process at exit 0, so a failing suite reported success
 description: "`lifespan`'s finally arms `threading.Timer(15, _shutdown_exit)` and nothing cancels it. `tests/test_server_tools.py` runs that lifespan in-process four times, so 15 s later a timer thread called `os._exit(0)` inside pytest. The run died wherever it stood -- measured at 619, 639 and 74,747 bytes of log across three runs -- with no summary line and exit 0, which reads as a pass. `strace -k` named the caller. The fix arms the timer only in a process `serve` started, and the negative arm fails the predecessor 1 against 0."
 tags: [testing, shutdown, threads, guards, silent-green]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-04T16:30:00Z }
 sources:
   - id: deadline
-    resource: src/coderag/server.py
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
   - id: negative-arm
-    resource: tests/test_server_tools.py
+    resource: ../../tests/test_server_tools.py
+    title: "tests/test_server_tools.py"
 ---
 
 # What happened

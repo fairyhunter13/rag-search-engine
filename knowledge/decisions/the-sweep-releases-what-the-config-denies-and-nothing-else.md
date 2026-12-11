@@ -1,11 +1,14 @@
 ---
 type: Decision
-resource: src/coderag/federation.py, src/coderag/server.py
+resource: ../../src/coderag/federation.py
 title: The sweep releases what the config denies, and nothing else
 description: The hourly sweep only ever added members, so a claim outlived the `federation.exclude` that would have refused it. It now releases the difference between two walks of the same tree -- config-driven, never filesystem-driven. The 294-row figure that motivated it was a misread pattern; re-measured, the release frees nothing on this fleet.
 tags: [federation, registry, config, fleet]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-01T00:00:00Z }
+sources:
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
 ---
 
 # A claim that outlived the config that made it

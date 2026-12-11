@@ -1,11 +1,20 @@
 ---
 type: Constraint
-resource: src/coderag/quiet.py, src/coderag/index.py, src/coderag/watch.py, src/coderag/config.py
+resource: ../../src/coderag/quiet.py
 title: A watch batch carries one event, and each one paid for a whole walk
 description: "The watcher submitted per batch and a batch is one save, so an editor writing through a build cost 303 index passes in 15 minutes. A pass is a full content-hash walk whatever moved. A 15 s per-project quiet window merges them, and it trades away no more freshness than the window."
 tags: [indexing, watch, cpu, scheduler]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-28T00:00:00Z }
+sources:
+  - id: index
+    resource: ../../src/coderag/index.py
+    title: "src/coderag/index.py"
+  - id: watch
+    resource: ../../src/coderag/watch.py
+    title: "src/coderag/watch.py"
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
 ---
 
 # What the ledger showed

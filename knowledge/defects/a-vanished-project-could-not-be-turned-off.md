@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/tools.py, tests/test_server_tools.py
+resource: ../../src/coderag/tools.py
 title: A project whose directory was gone could not be turned off
 description: "`index_project` refused every call for a path that is not a directory, and the refusal sat above the unflag branch. So the row an operator most needs to disable was the one row the surface could not act on. Two of them survived every restart, and reconcile retried and logged a traceback for each at every start."
 tags: [tools, registry, reconcile, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T20:10:00Z }
+sources:
+  - id: test-server-tools
+    resource: ../../tests/test_server_tools.py
+    title: "tests/test_server_tools.py"
 ---
 
 # What it looked like

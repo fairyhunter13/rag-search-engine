@@ -1,11 +1,14 @@
 ---
 type: Decision
-resource: src/coderag/tools.py, src/coderag/cli.py
+resource: ../../src/coderag/tools.py
 title: Two MCP tools, and everything an operator needs is on the CLI
 description: The old engine exposed 4 tools, 16 HTTP routes and 20 CLI commands. The rebuild exposes two actions to the agent, and the refusals — no wait, no fleet fan-out, no auto-index — are the load-bearing part.
 tags: [mcp, interface, scope]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T09:50:00Z }
+sources:
+  - id: cli
+    resource: ../../src/coderag/cli.py
+    title: "src/coderag/cli.py"
 ---
 
 # Decision

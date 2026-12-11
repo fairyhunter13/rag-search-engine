@@ -1,16 +1,20 @@
 ---
 type: Defect
-resource: src/coderag/store.py, tests/test_doctor.py, tests/test_index.py
+resource: ../../src/coderag/store.py
 title: Half of doctor's only structural check compared a table with itself and could only answer 0
 description: "`chunks_fts` is an FTS5 table with content='chunks', so a SELECT against it reads `chunks`. The check for index rows with no chunk behind them therefore compared `chunks` with itself, and `orphans()['fts']` was 0 by construction on every store forever. Reproduced: delete one `chunks` row and the count stays 0 while a MATCH returns the dead rowid -- the exact symptom the docstring names. The vec half was correct throughout. Census of the live fleet: 476 stores read, 0 real orphans, so the defect is latent. The fix reads `chunks_fts_docsize`, the index's own row set, and the new arm fails the old code 0 against 1."
 tags: [fts5, sqlite, doctor, guards, census]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-04T14:00:00Z }
 sources:
   - id: orphans
-    resource: src/coderag/store.py
+    resource: ../../src/coderag/store.py
+    title: "src/coderag/store.py"
   - id: negative-arm
-    resource: tests/test_doctor.py
+    resource: ../../tests/test_doctor.py
+    title: "tests/test_doctor.py"
+  - id: test-index
+    resource: ../../tests/test_index.py
+    title: "tests/test_index.py"
 ---
 
 # What happened

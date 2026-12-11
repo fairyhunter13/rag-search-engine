@@ -1,11 +1,17 @@
 ---
 type: Constraint
-resource: src/coderag/gpu.py, src/coderag/embed.py, tests/test_gpu_placement.py
+resource: ../../src/coderag/gpu.py
 title: Nine nodes run on the CPU EP in both exports, so the GPU rule is written about tensor math rather than about nodes
 description: "`session.disable_cpu_ep_fallback` was measured and refuses both models outright over shape plumbing ORT pins to CPU on purpose. The enforcement that shipped is an op allowlist plus a 1% time bound, because either half alone is defeated."
 tags: [gpu, onnxruntime, execution-provider, negative-result]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T00:00:00Z }
+sources:
+  - id: embed
+    resource: ../../src/coderag/embed.py
+    title: "src/coderag/embed.py"
+  - id: test-gpu-placement
+    resource: ../../tests/test_gpu_placement.py
+    title: "tests/test_gpu_placement.py"
 ---
 
 # The census

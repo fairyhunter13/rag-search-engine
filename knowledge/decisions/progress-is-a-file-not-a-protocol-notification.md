@@ -1,10 +1,9 @@
 ---
 type: Decision
-resource: src/coderag/progress.py
+resource: ../../src/coderag/progress.py
 title: Progress is a file, not a protocol notification
 description: MCP has two mechanisms for long-running work. Both are the wrong shape for an indexer whose work outlives the request that started it. So the counter is a throttled JSON file, which any reader can poll without importing the GPU stack.
 tags: [mcp, indexing, observability]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T16:10:00Z }
 sources:
   - id: mcp-progress

@@ -1,6 +1,6 @@
 ---
 type: Decision
-resource: src/coderag/index.py
+resource: ../../src/coderag/index.py
 title: The thermal pause is not what indexing costs, and the profile says so
 description: A 25-second py-spy sample of a live indexing worker put 80.7% of self-time inside the ONNX forward pass, and 0.04% inside cool_down. So the cooldown stays, and the lever is batch size.
 tags: [indexing, performance, gpu]

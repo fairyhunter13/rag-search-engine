@@ -1,14 +1,14 @@
 ---
 type: Policy
-resource: tests/test_public_hygiene.py
+resource: ../../tests/test_public_hygiene.py
 title: Evidence from a private corpus travels as a measurement, never as an identifier
 description: "This repository is public and it is fed by private corpora. A count carries the finding and names nothing, so a count is what gets written down. The ban list cannot enforce this: it holds the names somebody thought to add, and a type name borrowed from a client's tree is never one of them."
 tags: [hygiene, publishing, evidence, policy]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-22T16:00:00Z }
 sources:
   - id: gate
-    resource: tests/test_public_hygiene.py
+    resource: ../../tests/test_public_hygiene.py
+    title: "tests/test_public_hygiene.py"
 ---
 
 # The rule

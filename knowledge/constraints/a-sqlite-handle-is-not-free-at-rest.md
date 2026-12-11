@@ -1,11 +1,17 @@
 ---
 type: Constraint
-resource: src/coderag/conns.py, src/coderag/store.py, src/coderag/search.py
+resource: ../../src/coderag/conns.py
 title: A cached SQLite handle is not free at rest, and the cache was per thread and per project
 description: Every connection carries its own page cache, 2.12 MB once filled at SQLite's default. The daemon held 1,506 handles over 415 stores on four threads and never closed one, which is 3.2 GB of the 3.5 GiB it was resident at. The cap, the reap and the deleted second fan-out are the three parts of the fix.
 tags: [memory, sqlite, federation, daemon]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-27T00:00:00Z }
+sources:
+  - id: store
+    resource: ../../src/coderag/store.py
+    title: "src/coderag/store.py"
+  - id: search
+    resource: ../../src/coderag/search.py
+    title: "src/coderag/search.py"
 ---
 
 # The measurement

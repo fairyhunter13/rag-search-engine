@@ -1,11 +1,20 @@
 ---
 type: Runbook
-resource: tests/eval.py, src/coderag/gpu.py, src/coderag/server.py, tests/test_restart.py
+resource: ../../tests/eval.py
 title: Running anything that touches the real GPU
 description: Two preconditions, a clear lock and ≥10 GiB free VRAM. Also the one-at-a-time rule, and the switch that separates starting the daemon from starting an overnight fleet index.
 tags: [gpu, testing, operations]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T10:25:00Z }
+sources:
+  - id: gpu
+    resource: ../../src/coderag/gpu.py
+    title: "src/coderag/gpu.py"
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
+  - id: test-restart
+    resource: ../../tests/test_restart.py
+    title: "tests/test_restart.py"
 ---
 
 # Before you start

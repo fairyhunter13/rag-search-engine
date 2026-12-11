@@ -1,11 +1,17 @@
 ---
 type: Defect
-resource: src/coderag/ignores.py, src/coderag/filters.py, src/coderag/discover.py
+resource: ../../src/coderag/ignores.py
 title: The ignore list only ever matched at the root, because fnmatch anchors
 description: "`node_modules/*` matched `node_modules/a.js` and not `packages/a/node_modules/a.js`, and the same for vendor, dist, build, target, `__pycache__` and .git. 278 of 70,218 indexed files sat under a nested copy of a directory the list claims to exclude. Gitignore's own spelling for that list is `node_modules/`, with no leading slash, which matches at any depth."
 tags: [discovery, filters, indexing]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-21T00:00:00Z }
+sources:
+  - id: filters
+    resource: ../../src/coderag/filters.py
+    title: "src/coderag/filters.py"
+  - id: discover
+    resource: ../../src/coderag/discover.py
+    title: "src/coderag/discover.py"
 ---
 
 # The bug

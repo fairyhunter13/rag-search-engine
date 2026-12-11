@@ -1,10 +1,9 @@
 ---
 type: Defect
-resource: src/coderag/filters.py
+resource: ../../src/coderag/filters.py
 title: The secret filter had a dash-shaped hole, and three files went through it
 description: "`*.env` needs a literal dot, so `laravel-env` was indexed with 287 value-bearing KEY=value lines, `env-template` with 197 and `.env-example` with 9. `*.template` does not match `env-template` either, so the two templates were missed rather than exempted. Indexed by accident, which is the same outcome as the one that is not."
 tags: [filters, secrets, indexing]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-21T00:00:00Z }
 ---
 

@@ -1,11 +1,17 @@
 ---
 type: Constraint
-resource: src/coderag/health.py, src/coderag/systemd.py, src/coderag/server.py
+resource: ../../src/coderag/health.py
 title: A fleet alert decides on two samples, because every field in the row describes the wrong span
 description: "`last_error` is cleared by the hourly sweep, `last_error_at` is restamped by every failure, and `error_total` never resets. So no single read of the registry separates a transient failure from a stuck project. The checker holds the previous failing set instead."
 tags: [observability, alerting, systemd, registry]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-23T01:10:00Z }
+sources:
+  - id: systemd
+    resource: ../../src/coderag/systemd.py
+    title: "src/coderag/systemd.py"
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
 ---
 
 # Liveness answers a question nobody was asking

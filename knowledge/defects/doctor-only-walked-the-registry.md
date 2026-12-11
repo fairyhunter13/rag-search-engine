@@ -1,11 +1,14 @@
 ---
 type: Defect
-resource: src/coderag/cli.py, tests/test_server_tools.py
+resource: ../../src/coderag/cli.py
 title: doctor walked rows to stores and never stores to rows
 description: Every plan in the chain verified with `coderag doctor reports no orphans`. It could not see 144 index directories, 436 MiB, whose rows were gone. A row-driven walk starts from a row, and these had none.
 tags: [cli, registry, disk, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T20:20:00Z }
+sources:
+  - id: test-server-tools
+    resource: ../../tests/test_server_tools.py
+    title: "tests/test_server_tools.py"
 ---
 
 # What was invisible

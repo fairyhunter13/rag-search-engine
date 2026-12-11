@@ -1,10 +1,9 @@
 ---
 type: Constraint
-resource: src/coderag/gpu.py
+resource: ../../src/coderag/gpu.py
 title: This host cannot produce an admissible latency number while it throttles
 description: The laptop's GPU runs at a sixth of rated clock. So every timing figure measured here measures the host rather than the engine. The cause is a power cap, not the heat the first reading blamed.
 tags: [thermal, measurement, latency, kill-criterion]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T12:45:00Z }
 ---
 

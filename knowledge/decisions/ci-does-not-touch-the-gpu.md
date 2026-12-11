@@ -1,11 +1,14 @@
 ---
 type: Decision
-resource: .github/workflows/ci.yml, tests/live.py
+resource: ../../.github/workflows/ci.yml
 title: CI runs no GPU and no live job, and the self-hosted runner is deregistered
 description: A self-hosted runner on a public personal-account repo cannot be scoped by a runner group. The GPU suites contend for the one card everything else is serialized on. Both reasons point the same way.
 tags: [ci, security, gpu]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-19T21:30:00Z }
+sources:
+  - id: live
+    resource: ../../tests/live.py
+    title: "tests/live.py"
 ---
 
 # Decision

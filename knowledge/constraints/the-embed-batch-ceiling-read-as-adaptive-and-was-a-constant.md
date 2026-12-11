@@ -1,16 +1,20 @@
 ---
 type: Constraint
-resource: src/coderag/gpu.py, src/coderag/embed.py, tests/cpu.py
+resource: ../../src/coderag/gpu.py
 title: The embed batch ceiling read as adaptive and was a constant, and 32 is where the VRAM stops falling
 description: "`adaptive_batch` scales to free VRAM and its adaptive branch never bound on a 16 GB card, so the live batch was always its ceiling of 128. Swept 2026-09-04 over 128/64/32/16: 128 and 64 both hold 4,440 MiB, 32 holds 2,392 and 16 holds 2,398. The floor is the model weights, so the -50% threshold written before the sweep was never reachable and 32 takes the whole win at +2.6% wall. Verified on the live daemon at matched age: 5,746 MiB at 63 minutes against the ceiling=128 pid's 13,956, while serving 857 index passes against 364."
 tags: [vram, gpu, batching, measurement]
-status: stable
 generated: { by: claude/opus-5, at: 2026-09-04T00:00:00Z }
 sources:
   - id: adaptive-batch
-    resource: src/coderag/gpu.py
+    resource: ../../src/coderag/gpu.py
+    title: "src/coderag/gpu.py"
   - id: cpu-harness
-    resource: tests/cpu.py
+    resource: ../../tests/cpu.py
+    title: "tests/cpu.py"
+  - id: embed
+    resource: ../../src/coderag/embed.py
+    title: "src/coderag/embed.py"
 ---
 
 # The knob that was not one

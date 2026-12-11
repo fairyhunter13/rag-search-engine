@@ -1,11 +1,20 @@
 ---
 type: Defect
-resource: src/coderag/daemon.py, src/coderag/cli.py, src/coderag/config.py, tests/test_server_tools.py
+resource: ../../src/coderag/daemon.py
 title: The CLI ran the search in its own process, so it built a second CUDA session
 description: "`coderag search` called `search.search` directly, which loaded both models into the CLI process beside the daemon's copy. The card is 16303 MiB, the daemon holds 7660 MiB and one CLI search adds 3114 MiB, so a third consumer exhausts it and `cublasCreate` fails. The CLI asks the daemon now, and falls back to a local search only where nothing answers."
 tags: [cli, gpu, mcp, contention, resolved]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-28T00:00:00Z }
+sources:
+  - id: cli
+    resource: ../../src/coderag/cli.py
+    title: "src/coderag/cli.py"
+  - id: config
+    resource: ../../src/coderag/config.py
+    title: "src/coderag/config.py"
+  - id: test-server-tools
+    resource: ../../tests/test_server_tools.py
+    title: "tests/test_server_tools.py"
 ---
 
 # The lock that cannot reach the other process

@@ -1,11 +1,20 @@
 ---
 type: Defect
-resource: src/coderag/federation.py, src/coderag/search.py, tests/test_federation.py, tests/test_search.py
+resource: ../../src/coderag/federation.py
 title: A member answered alone, and the reply read like the federation's
 description: "A search from a member's own directory covered 1 project of 143. The reply carried no sign of it, and the caller had no second call to make: `enforce` refuses a member that names its root."
 tags: [federation, search, scoping, registry]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-25T12:45:00Z }
+sources:
+  - id: search
+    resource: ../../src/coderag/search.py
+    title: "src/coderag/search.py"
+  - id: test-federation
+    resource: ../../tests/test_federation.py
+    title: "tests/test_federation.py"
+  - id: test-search
+    resource: ../../tests/test_search.py
+    title: "tests/test_search.py"
 ---
 
 # One project of 143, and nothing said so

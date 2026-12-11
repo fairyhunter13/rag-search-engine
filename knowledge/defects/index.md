@@ -1,6 +1,6 @@
 # Defect
 
-* [The mid-index restart test never restarted mid-pass](the-restart-test-never-restarted-mid-pass.md) - The pass committed all 240 files during uvicorn's graceful stop, so the resume path had no working test. The test failed at random on the first daemon's stale `progress.json`. The fixture now outlasts the stop, and the test counts the store after it.
+* [The mid-index restart test never restarted mid-pass, and failed at random on a stale progress file](the-restart-test-never-restarted-mid-pass.md) - The pass committed all 240 files during uvicorn's graceful stop, so the resume path was never exercised. When the second daemon had nothing to do it wrote no progress.json, and the test read the first pass's files_total=240.
 * [Arming the watch held the GIL past the watchdog, and systemd killed the daemon 7
   times](the-watch-arm-held-the-gil-past-the-watchdog.md) - watchfiles' `RustNotify` holds the
   GIL while it walks every watched directory: 7.7 s over 110,827 at load 12, past 90 s at load
@@ -74,11 +74,6 @@
   of them whole: 2.97 GB allocated against 1.23 GB live fleet-wide, 6.3x on the busiest store. A
   VACUUM cannot reach slots that sit inside blob rows -- it gave back 59 MiB of 689 MiB and moved
   no block. A repack cut that store 1095 -> 406 MiB, 249 -> 40 blocks, warm KNN 300 -> 69 ms.
-* [A gate that grades the developer's clone ran on every CI run, and reddened all
-  36](a-local-only-gate-ran-where-it-cannot-hold.md) - `test_something_on_this_checkout_actually_invokes_the_hook` asserts that the checkout has
-  `core.hooksPath` set or a planted `.git/hooks/pre-push`. A GitHub runner has neither and pushes
-  nothing, so the arm failed by construction the day it was written. Every CI run since 2026-08-21
-  was red on it, and the six arms that grade the bundle and the pin passed in all of them.
 * [An unflagged project stayed fully searchable, because the gate asked whether the row existed](an-unflagged-project-stayed-fully-searchable.md) - `registry.get` returns disabled rows and unflagging deliberately deletes no store, so a project the user explicitly turned off answered searches by name. The error string had been claiming three conditions the code never checked.
 * [doctor --prune globbed fresh directories against a stale row
   snapshot](prune-raced-a-store-the-daemon-was-writing.md) - `registry.load()` releases its lock

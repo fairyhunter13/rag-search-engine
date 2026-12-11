@@ -1,11 +1,29 @@
 ---
 type: Decision
-resource: src/coderag/ledger.py, src/coderag/runledger.py, src/coderag/index.py, src/coderag/watch.py, src/coderag/server.py, src/coderag/cli.py, tests/test_runledger.py
+resource: ../../src/coderag/ledger.py
 title: The daemon records its own work, and the library that filled the journal goes quiet
 description: "454 index passes ran in 24 h and the journal described none of them, while 3,800 of its 5,912 lines were `watchfiles` announcing a change count with no project name. One JSONL row per index pass, watch batch, sweep and re-arm replaces that, and `watchfiles` drops to WARNING, so the journal gets quieter rather than louder."
 tags: [observability, indexer, watcher, scheduler, ledger, logging]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-26T00:00:00Z }
+sources:
+  - id: runledger
+    resource: ../../src/coderag/runledger.py
+    title: "src/coderag/runledger.py"
+  - id: index
+    resource: ../../src/coderag/index.py
+    title: "src/coderag/index.py"
+  - id: watch
+    resource: ../../src/coderag/watch.py
+    title: "src/coderag/watch.py"
+  - id: server
+    resource: ../../src/coderag/server.py
+    title: "src/coderag/server.py"
+  - id: cli
+    resource: ../../src/coderag/cli.py
+    title: "src/coderag/cli.py"
+  - id: test-runledger
+    resource: ../../tests/test_runledger.py
+    title: "tests/test_runledger.py"
 ---
 
 # The measurement, and it inverts

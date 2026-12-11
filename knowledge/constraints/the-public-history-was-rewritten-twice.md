@@ -1,10 +1,9 @@
 ---
 type: Constraint
-resource: tests/test_public_hygiene.py
+resource: ../../tests/test_public_hygiene.py
 title: The tracked tree is clean because the history was rewritten twice, and the commit identity is pinned to that fact
 description: Two `filter-repo` rewrites made this public history publishable, on 2026-06-19 and 2026-08-28. `--replace-text` left every banned term in the commit messages. The tree looks clean because it was made clean, and none of that is derivable from the repo.
 tags: [hygiene, git, history, publishing]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-31T12:00:00Z }
 ---
 

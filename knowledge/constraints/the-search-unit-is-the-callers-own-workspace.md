@@ -1,11 +1,23 @@
 ---
 type: Constraint
-resource: src/coderag/scope.py, src/coderag/tools.py, src/coderag/systemd.py, tests/test_scope.py, scripts/reach_census.py
+resource: ../../src/coderag/scope.py
 title: The pin bounds what a session enrolls, and the registry bounds what it reads
 description: "The root was a string the model wrote, so any of ~159 registered projects was reachable from any session by naming it. The boundary comes from the client's own roots, through a parameter the model cannot see. The sixth amendment keeps that on `index` and hands the read path to the registry row."
 tags: [mcp, roots, scoping, security, federation]
-status: stable
 generated: { by: claude/opus-5, at: 2026-08-20T18:00:00Z }
+sources:
+  - id: tools
+    resource: ../../src/coderag/tools.py
+    title: "src/coderag/tools.py"
+  - id: systemd
+    resource: ../../src/coderag/systemd.py
+    title: "src/coderag/systemd.py"
+  - id: test-scope
+    resource: ../../tests/test_scope.py
+    title: "tests/test_scope.py"
+  - id: reach-census
+    resource: ../../scripts/reach_census.py
+    title: "scripts/reach_census.py"
 ---
 
 # What was already right, and it was most of it
